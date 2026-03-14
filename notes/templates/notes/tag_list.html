@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tags{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded shadow-lg border border-gray-200">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Tags</h2>
+        <a href="{% url 'notes:tag_create' %}" 
+           class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+           Create Tag
+        </a>
+    </div>
+
+    <ul class="space-y-3">
+        {% for tag in tags %}
+        <li class="flex justify-between items-center bg-gray-50 p-3 rounded hover:bg-gray-100 transition">
+            <span class="font-semibold text-gray-800">{{ tag.name }}</span>
+            <div class="space-x-2">
+                <a href="{% url 'notes:tag_update' tag.id %}" 
+                   class="text-blue-600 hover:underline">Edit</a>
+                <a href="{% url 'notes:tag_delete' tag.id %}" 
+                   class="text-red-600 hover:underline">Delete</a>
+            </div>
+        </li>
+        {% empty %}
+        <li class="text-gray-500">No tags found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

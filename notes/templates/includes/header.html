@@ -1,0 +1,111 @@
+{% load static %}
+
+<header class="bg-white border-b shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+
+        <div class="flex justify-between items-center h-16">
+
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">📝</span>
+                <a href="/" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition">
+                    Notes App
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-6 text-gray-700 font-medium">
+
+                <a href="/"
+                   class="hover:text-blue-600 transition {% if request.path == '/' %}text-blue-600 font-semibold{% endif %}">
+                    Home
+                </a>
+
+                <a href="{% url 'notes:note_create' %}"
+                   class="hover:text-blue-600 transition {% if '/notes/create' in request.path %}text-blue-600 font-semibold{% endif %}">
+                    Add Note
+                </a>
+
+                <a href="{% url 'notes:category_list' %}"
+                   class="hover:text-blue-600 transition {% if '/categories' in request.path %}text-blue-600 font-semibold{% endif %}">
+                    Categories
+                </a>
+
+                <a href="{% url 'notes:tag_list' %}"
+                   class="hover:text-blue-600 transition {% if '/tags' in request.path %}text-blue-600 font-semibold{% endif %}">
+                    Tags
+                </a>
+
+                {% if user.is_authenticated %}
+
+                <!-- Username Badge -->
+                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm font-semibold">
+                    👤 {{ user.username }}
+                </span>
+
+                <!-- Logout -->
+                <form method="post" action="{% url 'notes:logout' %}">
+                    {% csrf_token %}
+                    <button
+                        class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded transition text-sm">
+                        Logout
+                    </button>
+                </form>
+
+                {% else %}
+
+                <a href="{% url 'notes:login' %}"
+                   class="hover:text-blue-600 transition">
+                    Login
+                </a>
+
+                <a href="{% url 'notes:register' %}"
+                   class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded transition">
+                    Register
+                </a>
+
+                {% endif %}
+
+            </nav>
+
+            <!-- Mobile Button -->
+            <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                ☰
+            </button>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4">
+
+            <a href="/" class="block py-2 hover:text-blue-600">Home</a>
+            <a href="{% url 'notes:note_create' %}" class="block py-2 hover:text-blue-600">Add Note</a>
+            <a href="{% url 'notes:category_list' %}" class="block py-2 hover:text-blue-600">Categories</a>
+            <a href="" class="block py-2 hover:text-blue-600">Tags</a>
+
+            <hr class="my-2">
+
+            {% if user.is_authenticated %}
+
+            <p class="py-2 font-semibold">👤 {{ user.username }}</p>
+
+            <form method="post" action="{% url 'notes:logout' %}">
+                {% csrf_token %}
+                <button class="text-red-500 py-2">
+                    Logout
+                </button>
+            </form>
+
+            {% else %}
+
+            <a href="{% url 'notes:login' %}" class="block py-2">Login</a>
+            <a href="{% url 'notes:register' %}" class="block py-2">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</header>
+<script src="{% static 'notes/js/header.js' %}"></script>
+

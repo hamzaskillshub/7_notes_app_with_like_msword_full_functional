@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categories{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded shadow-lg border border-gray-200">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Categories</h2>
+        <a href="{% url 'notes:category_create' %}" 
+           class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+           Create Category
+        </a>
+    </div>
+
+    <ul class="space-y-3">
+        {% for category in categories %}
+        <li class="flex justify-between items-center bg-gray-50 p-3 rounded hover:bg-gray-100 transition">
+            <span class="font-semibold text-gray-800">{{ category.name }}</span>
+            <div class="space-x-2">
+                <a href="{% url 'notes:category_update' category.id %}" 
+                   class="text-blue-600 hover:underline">Edit</a>
+                <a href="{% url 'notes:category_delete' category.id %}" 
+                   class="text-red-600 hover:underline">Delete</a>
+            </div>
+        </li>
+        {% empty %}
+        <li class="text-gray-500">No categories found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

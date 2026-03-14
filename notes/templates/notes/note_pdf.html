@@ -1,0 +1,17 @@
+<h1>{{ note.title }}</h1>
+
+<p>{{ note.content|linebreaks }}</p>
+
+<p>
+Category:
+{% if note.category %}
+{{ note.category.name }}
+{% endif %}
+</p>
+
+<p>
+Tags:
+{% for tag in note.tags.all %}
+{{ tag.name }},
+{% endfor %}
+</p>

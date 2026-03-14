@@ -1,0 +1,126 @@
+<footer class="bg-gray-950 text-gray-300 mt-16 border-t border-gray-800">
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <!-- App Info -->
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-4">Notes App</h3>
+
+                <p class="text-sm leading-relaxed text-gray-400">
+                    Notes App is a modern note management platform that helps users
+                    organize ideas, tasks, and information efficiently.the system
+                    provides powerful features such as note categorization, tag management,
+                    smart filtering, and a clean responsive interface for an optimal
+                    productivity experience.
+                </p>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <div>
+
+                <h3 class="text-xl font-semibold text-white mb-4">Quick Links</h3>
+
+                <ul class="space-y-2 text-sm">
+
+                    <li>
+                        <a href="{% url 'notes:note_list' %}"
+                            class="hover:text-white hover:translate-x-1 transition inline-block">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'notes:note_create' %}"
+                            class="hover:text-white hover:translate-x-1 transition inline-block">
+                            Create Note
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'notes:category_list' %}"
+                            class="hover:text-white hover:translate-x-1 transition inline-block">
+                            Categories
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'notes:tag_list' %}"
+                            class="hover:text-white hover:translate-x-1 transition inline-block">
+                            Tags
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Contact -->
+            <div>
+
+                <h3 class="text-xl font-semibold text-white mb-4">Contact</h3>
+
+                <ul class="space-y-3 text-sm text-gray-400">
+
+                    <li>
+                        <span class="text-white font-medium">Email</span><br>
+                        <a href="mailto:hamzampak3@gmail.com" class="hover:text-white transition">
+                            hamzampak3@gmail.com
+                        </a>
+                    </li>
+
+                    <li>
+                        <span class="text-white font-medium">Phone</span><br>
+                        <a href="tel:+923415003928" class="hover:text-white transition">
+                            +92 341 5003928
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Developer -->
+            <div>
+
+                <h3 class="text-xl font-semibold text-white mb-4">Developer</h3>
+
+                <p class="text-sm leading-relaxed text-gray-400">
+                    This project was developed as part of a full-stack Django learning
+                    journey, focusing on clean architecture, scalable database design,
+                    and modern responsive UI/UX principles.
+                </p>
+
+                <p class="text-sm mt-3 text-gray-400">
+                    Designed and developed by
+                    <span class="text-white font-semibold">Hamza Muhammad</span>.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Bottom Section -->
+
+        <div
+            class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+
+            <p>
+                © {% now "Y" %} Notes App. All rights reserved.
+            </p>
+
+            <p class="mt-2 md:mt-0">
+                Software Design for Student
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>

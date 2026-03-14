@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Note{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-20 p-6 bg-white rounded shadow-lg border border-gray-200">
+    <h2 class="text-2xl font-bold text-red-600 mb-4">Delete Note</h2>
+
+    <p class="text-gray-700 mb-6">
+        Are you sure you want to delete 
+        <span class="font-semibold text-gray-900">"{{ note.title }}"</span>?
+    </p>
+
+    <form method="post" class="flex flex-col md:flex-row gap-3">
+        {% csrf_token %}
+        <button type="submit" 
+                class="flex-1 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">
+            Yes, Delete
+        </button>
+        <a href="{% url 'notes:note_list' %}" 
+           class="flex-1 bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 transition text-center">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'notes/js/note_confirm_delete.js' %}"></script>
+
+{% endblock %}
